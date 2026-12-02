@@ -17,11 +17,35 @@ class DetailMakananController extends GetxController{
   var total = 0.0.obs;
   var ppn = 0.05.obs;
 
-  void hitungTotal(){
+  var diskon = 0.0.obs;
+  var persentaseDiskon = 0.0.obs;
 
-    hargaMakanan.value = double.parse(harga) * int.parse(txtProduk.text);
+  var totalBayar = 0.0.obs;
+
+  void hitungTotal(){
+    jumlahProduk.value = int.parse(txtProduk.text);
+
+    hargaMakanan.value = double.parse(harga) * jumlahProduk.value;
+
+
+    // Menghitung diskon berdasarkan total belanja
+    if (hargaMakanan.value >= 500000 &&
+        hargaMakanan.value <= 750000) {
+      persentaseDiskon.value = 2;
+    } else if (hargaMakanan.value > 760000 &&
+        hargaMakanan.value <= 1000000) {
+      persentaseDiskon.value = 3;
+    } else if (hargaMakanan.value > 1000000) {
+      persentaseDiskon.value = 4;
+    } else {
+      persentaseDiskon.value = 0;
+    }
+    diskon.value = hargaMakanan.value * persentaseDiskon.value / 100;
+    double hargaSetelahDiskon = hargaMakanan.value - diskon.value;
+
     ppn.value = hargaMakanan.value * 5 / 100;
-    total.value = hargaMakanan.value + ppn.value;
+    totalBayar.value = hargaSetelahDiskon + ppn.value;
+    total.value = totalBayar.value;
   }
 
   @override

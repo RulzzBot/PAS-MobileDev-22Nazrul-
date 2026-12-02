@@ -8,27 +8,27 @@ class ListMakananController extends GetxController{
         namaMakanan: "Nasi Goreng Spesial", 
         harga: 25000,
         deskripsi: "Nasi goreng bumbu rempah dengan telur mata sapi,ayam suwir, dan kerupuk." , 
-        gambar: 'web/icons/Icon-192.png'),
+        gambar: 'images/nasgorspesial.jpg'),
     MakananModel(
         namaMakanan: "Ayam Bakar Madu",
         harga: 30000,
         deskripsi: "Ayam bakar olesan madu murni lengkap dengan sambalterasi dan lalapan." ,
-        gambar: 'web/icons/Icon-192.png'),
+        gambar: 'images/ayambakarmadura.png'),
     MakananModel(
         namaMakanan: "Sate Ayam Madura",
         harga: 28000,
         deskripsi: "10 tusuk sate ayam daging pilihan dengan siramanbumbu kacang kental." ,
-        gambar: 'web/icons/Icon-maskable-192.png'),
+        gambar: 'images/sateayammadura1.jpg'),
     MakananModel(
         namaMakanan: "Mie Ayam Bakso ",
         harga: 28000,
         deskripsi: "10 tusuk sate ayam daging pilihan dengan siramanbumbu kacang kental." ,
-        gambar: 'web/icons/Icon-maskable-192.png'),
+        gambar: 'images/mieayambakso.jpg'),
     MakananModel(
         namaMakanan: "Es Teh Manis Jumbo ",
         harga: 8000,
         deskripsi: "Mie kenyal dengan topping ayam kecap, sawi hijau, dan2 butir bakso sapi." ,
-        gambar: 'web/favicon.png'),
+        gambar: 'images/estehjumbo.jpg'),
   ];
   final RxList<MakananModel> makananList = <MakananModel>[].obs;
 

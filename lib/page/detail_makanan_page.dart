@@ -27,13 +27,13 @@ class DetailMakananPage extends StatelessWidget {
                   color: Colors.grey.shade100,
                   borderRadius: BorderRadius.circular(15),
                 ),
-                child: Image.network(
+                child: Image.asset(
                   controller.gambar,
                   fit: BoxFit.contain,
                   errorBuilder: (context, error, stackTrace) {
                     return const Icon(
                       Icons.image_not_supported,
-                      size: 60,
+                      size: 50,
                     );
                   },
                 ),
@@ -108,8 +108,9 @@ class DetailMakananPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 10),
-              Obx((){
-                return  Container(
+
+              Obx(() {
+                return Container(
                   width: double.infinity,
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
@@ -119,7 +120,7 @@ class DetailMakananPage extends StatelessWidget {
 
                   child: Column(
                     children: [
-
+                      // Harga satuan
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -129,24 +130,61 @@ class DetailMakananPage extends StatelessWidget {
                       ),
 
                       const SizedBox(height: 12),
+
+                      // Jumlah beli
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           const Text('Jumlah Beli'),
-                          Text('${controller.txtProduk.text}')
+                          Text('${controller.jumlahProduk.value}'),
                         ],
                       ),
+
                       const SizedBox(height: 12),
+
+                      // Total harga produk
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text('Total Harga Produk'),
+                          Text(
+                            'Rp ${controller.hargaMakanan.value.toStringAsFixed(0)}',
+                          ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 12),
+
+                      // Diskon
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text('Diskon ${controller.persentaseDiskon.value}%'),
+                          Text(
+                            '- Rp ${controller.diskon.value.toStringAsFixed(0)}',
+                            style: const TextStyle(
+                              color: Colors.red,
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 12),
+
+                      // PPN
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           const Text('PPN 5%'),
-                          Text('${controller.ppn}')
+                          Text(
+                            'Rp ${controller.ppn.value.toStringAsFixed(0)}',
+                          ),
                         ],
                       ),
 
                       const Divider(height: 25),
 
+                      // Total pembayaran
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -158,8 +196,8 @@ class DetailMakananPage extends StatelessWidget {
                           ),
 
                           Text(
-                            'Rp ${controller.total.value.toStringAsFixed(0)}',
-                            style: TextStyle(
+                            'Rp ${controller.totalBayar.value.toStringAsFixed(0)}',
+                            style: const TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                               color: Colors.blue,
@@ -167,11 +205,11 @@ class DetailMakananPage extends StatelessWidget {
                           ),
                         ],
                       ),
-
                     ],
                   ),
                 );
               })
+
             ],
           ),
         )
